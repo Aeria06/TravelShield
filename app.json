@@ -12,6 +12,11 @@
     "ios": {
       "supportsTablet": true
     },
+    "expo": {
+      "extra": {
+        "GOOGLE_MAPS_API_KEY": "AIzaSyB4m_G8wqVAVlfPEEYPb4BKFOo9kAako2Y"
+      }
+    },
     "web": {
       "bundler": "metro",
       "output": "single",
@@ -26,7 +31,7 @@
         {
           "locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location."
         }
-  ]
+      ]
     ],
     "experiments": {
       "typedRoutes": true
@@ -37,6 +42,12 @@
         "android.permission.ACCESS_FINE_LOCATION"
       ],
       "package": "com.anonymous.boltexponativewind"
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "37526a09-0200-4292-871e-ba11c01a3df5"
+      }
     }
   }
 }

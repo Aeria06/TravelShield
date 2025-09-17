@@ -10,26 +10,20 @@ let Circle: any;
 let PROVIDER_GOOGLE: any;
 let PROVIDER_DEFAULT: any;
 
+const GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY;
 if (Platform.OS === 'web') {
-  // For web, we'll use a placeholder or Google Maps embed
-  MapView = ({ children, style, ...props }: any) => (
-    <div style={style}>
-      <div style={{ 
-        width: '100%', 
-        height: '100%', 
-        backgroundColor: '#f0f0f0',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        border: '1px solid #ccc',
-        position: 'relative'
-      }}>
-        <div style={{ textAlign: 'center' }}>
-          <p style={{ margin: 0, fontSize: '16px', fontWeight: 'bold' }}>Map View (Web version)</p>
-          <p style={{ margin: '8px 0 0 0', fontSize: '14px', color: '#666' }}>Use Google Maps or another web mapping service</p>
-        </div>
-        {children}
-      </div>
+  // For web, use a Google Maps embed
+  MapView = ({ style, ...props }: any) => (
+    <div style={{ ...style, width: '100%', height: '100%' }}>
+      <iframe
+        title="Google Map"
+        width="100%"
+        height="100%"
+        frameBorder="0"
+        style={{ border: 0, borderRadius: 12 }}
+        src={`https://www.google.com/maps/embed/v1/view?key=${GOOGLE_MAPS_API_KEY}&center=37.7749,-122.4194&zoom=12&maptype=roadmap`}
+        allowFullScreen
+      />
     </div>
   );
   

@@ -1,24 +1,21 @@
 import React from 'react';
+import Constants from 'expo-constants';
+const GOOGLE_MAPS_API_KEY = Constants?.expoConfig?.extra?.GOOGLE_MAPS_API_KEY;
+console.log('Google Maps API Key:', GOOGLE_MAPS_API_KEY);
+const DEFAULT_CENTER = { lat: 37.7749, lng: -122.4194 }; // San Francisco
+const DEFAULT_ZOOM = 12;
 
-// Web-only implementation - no react-native-maps imports
-const MapView = ({ children, style, ...props }: any) => (
-  <div style={style}>
-    <div style={{ 
-      width: '100%', 
-      height: '100%', 
-      backgroundColor: '#f0f0f0',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      border: '1px solid #ccc',
-      position: 'relative'
-    }}>
-      <div style={{ textAlign: 'center' }}>
-        <p style={{ margin: 0, fontSize: '16px', fontWeight: 'bold' }}>Map View (Web version)</p>
-        <p style={{ margin: '8px 0 0 0', fontSize: '14px', color: '#666' }}>Use Google Maps or another web mapping service</p>
-      </div>
-      {children}
-    </div>
+const MapView = ({ style, center = DEFAULT_CENTER, zoom = DEFAULT_ZOOM, ...props }: any) => (
+  <div style={{ ...style, width: '100%', height: '100%' }}>
+    <iframe
+      title="Google Map"
+      width="100%"
+      height="100%"
+      frameBorder="0"
+      style={{ border: 0 }}
+      src={`https://www.google.com/maps/embed/v1/view?key=${GOOGLE_MAPS_API_KEY}&center=${center.lat},${center.lng}&zoom=${zoom}&maptype=roadmap`}
+      allowFullScreen
+    />
   </div>
 );
 
